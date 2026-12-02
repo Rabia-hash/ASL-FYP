@@ -41,7 +41,7 @@ text
  30-frame buffer is static                 30-frame buffer shows motion
        │                                         │
        ▼                                         ▼
-[ SVM Classifier ]                        [ LSTM Neural Network ]
+[ SVM Classifier ]                        [ GRU Neural Network ]
  (Predicts A-Z)                           (Predicts 50 common words)
        │                                         │
        └───────────────────┬─────────────────────┘
@@ -59,21 +59,21 @@ Signverse/
 │
 ├── models/                    # Excluded from Git
 │   ├── svm_alphabet.pkl       # Trained SVM model
-│   └── lstm_words.h5          # Trained LSTM model
+│   └── GRU_words.h5          # Trained LSTM model
 │
 ├── notebooks/
 │   ├── 0_Dataset_Acquisition.ipynb      # Script to download/curate video dataset
 │   ├── 1_Data_Preprocessing.ipynb       # Extracts & normalizes MediaPipe landmarks
 │   ├── 2_SVM_Alphabet_Training.ipynb    # Trains the static alphabet model
-│   ├── 3_LSTM_Preprocessing.ipynb       # Formats sequences for dynamic words
-│   ├── 4_LSTM_Training.ipynb            # Trains the TensorFlow LSTM model
+│   ├── 3_GRU_Preprocessing.ipynb       # Formats sequences for dynamic words
+│   ├── 4_GRU_Training.ipynb            # Trains the TensorFlow LSTM model
 │   └── 5_Live_Webcam_App.ipynb          # Final real-time deployment app
 │
 ├── requirements.txt           # Pinned dependencies for all teammates
 └── README.md
 🛠️ Installation & Environment Setup
 ⚠️ CRITICAL ENVIRONMENT WARNING:
-TensorFlow (for LSTM) and MediaPipe (for landmark extraction) often conflict over the protobuf library. To prevent dependency crashes, Python 3.11 is highly recommended. You must install the pinned versions listed below.
+TensorFlow (for GRU) and MediaPipe (for landmark extraction) often conflict over the protobuf library. To prevent dependency crashes, Python 3.11 is highly recommended. You must install the pinned versions listed below.
 
 1. Prerequisites
 Python 3.11 installed on your system.
@@ -95,28 +95,9 @@ pip install tensorflow==2.15.0 protobuf==3.20.3
 pip install jupyter ipykernel
 (Alternatively, if a requirements.txt is provided, simply run pip install -r requirements.txt)
 
-🚀 Usage Guide
-Run the notebooks in sequential order. Ensure your Jupyter Kernel is set to Python 3.11.
-
-Data Preparation:
-
-Run 0_Dataset_Acquisition.ipynb to download and filter the dataset to the target 50 words.
-
-Run 1_Data_Preprocessing.ipynb to extract the MediaPipe landmarks and save them as .npy files.
-
-Static Alphabet Training:
-
-Run 2_SVM_Alphabet_Training.ipynb. This trains the model and saves svm_alphabet.pkl.
-
-Dynamic Word Training:
-
-Run 3_LSTM_Preprocessing.ipynb to organize the landmarks into 30-frame sequences.
-
-Run 4_LSTM_Training.ipynb to train the neural network and save lstm_words.h5.
-
 Real-Time Deployment:
 
-Run 5_Live_Webcam_App.ipynb. The webcam will open, and the system will begin predicting signs in real-time.
+Run Webcam.py. The webcam will open, and the system will begin predicting signs in real-time.
 
 📊 Dataset Information
 To ensure the model generalizes well to different signers, backgrounds, and lighting conditions, this project utilizes a curated subset of the WLASL (Word-Level American Sign Language) dataset.
@@ -140,7 +121,7 @@ Future Work:
 
 Implement MediaPipe Holistic to include facial and pose landmarks.
 
-Transition from LSTM to Transformers for better sequence modeling.
+Transition from GRU to Transformers for better sequence modeling.
 
 Expand vocabulary to 500+ words using larger datasets.
 
