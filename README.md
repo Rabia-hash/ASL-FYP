@@ -7,7 +7,7 @@ The architecture is split into two distinct pipelines:
 
 Static Alphabet (A-Z): Uses a Support Vector Machine (SVM) to recognize stationary hand shapes.
 
-Dynamic Words: Uses a Long Short-Term Memory (LSTM) neural network to recognize the temporal motion of 50 common ASL words.
+Dynamic Words: Uses a Gated Recurrent Unit (GRU) neural network to recognize the temporal motion of 50 common ASL words.
 
 ✨ Key Features
 Real-Time Inference: Operates at 15+ FPS on a standard webcam.
